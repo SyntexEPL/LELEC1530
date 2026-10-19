@@ -534,6 +534,8 @@ $$r_o = \left[\left.\frac{\partial i_C}{\partial v_{CE}}\right|_{v_{BE}=\text{cs
 
 $$r_o = \frac{V_A}{I_C'} \approx \frac{V_A}{I_C}$$
 
+$$\boxed{g_d = \lambda I_C}$$
+
 $$v_o = -g_m \cdot v_{be}\cdot (R_C || r_o)$$
 
 
@@ -599,13 +601,155 @@ On a un système d'équations interdépendantes :
 \break
 \section{Fréquence}
 
-\subsection{Réponse basse fréquence de l'amplificateur CS}
+\subsection{Réponse basse fréquence}
+
+\subsubsection{Amplificateur CS MOS}
 
 \begin{center} \includegraphics[scale=0.45]{images/freq-basse.png} \end{center}
 
 On peut trouver les différents pôles :
 $$\omega_{P1} = \frac{1}{C_{C1} \cdot (R_G + R_{sig})} \quad ; \quad \omega_{P2} = \frac{g_m + \frac{1}{R_S}}{C_S} \quad ; \quad \omega_{P3} = \frac{1}{C_{C2} \cdot (R_D + R_L)}$$
 $$\omega_Z = \frac{1}{R_S \cdot C_S}$$
+
+\subsubsection{Amplificateur CE BJT}
+
+\begin{center} \includegraphics[scale=0.4]{images/ce-bjt.png} \end{center}
+
+$$\omega_{P1} = \frac{1}{C_{C1}\cdot (R_{in} + R_{sig})} \quad ; \quad \omega_{P2} = \frac{1}{C_E\cdot \left(r_e + \frac{R_B || R_{sig}}{\beta+1}\right)} \quad ; \quad \omega_{P3} = \frac{1}{C_{C2} \cdot (R_0 + R_L)}$$
+
+
+\subsection{Capacités internes des MOSFET et BJT}
+
+\subsubsection{Réponse haute fréquence}
+
+\textbf{CS MOS} :
+
+\begin{center} \includegraphics[scale=0.42]{images/cs-mos-hf.png} \end{center}
+
+On remplace $R_{sig}$ par $R_{sig}' = R_{sig} || R_G$ (on enlève donc $R_G$)
+
+On remplace $r_o$, $R_D$ et $R_L$ par $R_L' = R_L||R_D||r_o$
+
+\begin{center} \includegraphics[scale=0.4]{images/cs-mos-hf-2.png} \end{center}
+
+$$I_{gd} = s C_{gd} (1 + g_m R_L') V_gs = s C_{eq} V_{gs}$$
+
+$$\rightarrow C_{eq} = C_{gd} ( 1 + g_m R_L' ) >> C_{gd} \text{ (effet Miller)}$$
+
+$$C_in = C_{gs} + C_{eq}$$
+
+$$\boxed{\omega_H = \frac{1}{C_{in}\cdot R_{sig}'}}$$
+
+\medskip
+
+\textbf{CE BJT} :
+
+\begin{center} \includegraphics[scale=0.5]{images/ce-bjt-hf.png} \end{center}
+
+$$R_L' = r_o||R_C||R_L$$
+$$C_{in} = C_\pi + C_\mu (1 + g_m R_L')$$
+$$R_{sig}' = r_\pi || [r_x + (R_{sig}||R_B)]$$
+$$\boxed{\omega_H = \frac{1}{C_{in}\cdot R_{sig}'}}$$
+
+Dans les autres amplificateurs, il n'y a pas d'effet Miller (uniquement CS ou CE)
+
+
+\subsection{Outils utiles pour l'analyse HF}
+
+Amplificateurs plus complexes :
+
+$$A(s) = A_M F_H(s)$$
+$$
+F_H(s) = \frac{(1+s/\omega_{Z1})(1+s/\omega_{Z2})...(1+s/\omega_{Zn})}{(1+s/\omega_{P1})(1+s/\omega_{P2})...(1+s/\omega_{Pn})}
+$$
+Cas du pôle dominant :
+$$
+\omega_H \approx \omega_{P1}
+$$
+Cas à 2 pôles :
+$$
+|F_H(j\omega)|^2 = \frac{(1+\omega^2/\omega_{Z1}^2)(1+\omega^2/\omega_{Z2}^2)}{(1+\omega^2/\omega_{P1}^2)(1+\omega^2/\omega_{P2}^2)}
+$$
+$$
+|F_H(j\omega_H)|^2 = \frac{1}{2} \Rightarrow \omega_H \approx 1/\sqrt{\frac{1}{\omega_{P1}^2} + \frac{1}{\omega_{P2}^2} - \frac{2}{\omega_{Z1}^2} - \frac{2}{\omega_{Z2}^2}}
+$$
+Cas à n pôles :
+$$
+\omega_H \approx 1/\sqrt{\frac{1}{\omega_{P1}^2} + \frac{1}{\omega_{P2}^2} \dots - \frac{2}{\omega_{Z1}^2} - \frac{2}{\omega_{Z2}^2} \dots}
+$$
+
+\subsubsection{Passer par les constantes de temps}
+
+On distribue tout dans $F_H(s)$
+
+$$F_H(s) = \frac{1 + a_1s + a_2s^2 + \dots}{1 + b_1 s + b_2 s^2 + \dots}$$
+$$b_1 = \frac{1}{\omega_{P1}} + \frac{1}{\omega_{P2}} + \dots + \frac{1}{\omega_{Pn}} = \sum_{i=1}^n C_i\cdot R_i$$
+
+$$b_1 \approx \frac{1}{\omega_{P1}} \qquad ; \qquad \omega_H \approx \frac{1}{b_1} = \frac{1}{\sum_{i=1}^n C_i \cdot R_i}$$
+
+\subsubsection{Effet Miller}
+
+\begin{center} \includegraphics[scale=0.4]{images/miller.png} \end{center}
+
+Si $K << 0$ (cas CS et CE) :
+
+$C_{eq,1}$ vue à l'entrée $\approx K \times C_{12}$
+
+$C_{eq,2}$ vue à la sortie $\approx C_{12}$
+
+\subsection{Analyse plus précise des CS et CE}
+
+\begin{center} \includegraphics[scale=0.4]{images/cs-ce-analyse.png} \end{center}
+
+$$C_in = C_{gs} + C_1 \quad ; \quad C_L' = C_L + C_2$$
+
+$$f_{Pi} = \frac{1}{2\pi C_{in} R_{sig}'} \qquad f_{Po} = \frac{1}{2\pi C_L' R_L'}$$
+
+$$f_H = \frac{1}{\sqrt{\frac{1}{f_{Pi}^2} + \frac{1}{f_{Po}^2}}} = \frac{f_{Pi}}{\sqrt{1 + \left(\frac{f_{Pi}}{f_{Po}}\right)^2}}$$
+
+(On peut aussi utiliser les constantes de temps)
+
+\subsubsection{Analyse exacte}
+
+On voit qu'en plus des deux pôles il y a un zéro (un zéro de transmission) : $V_o = 0$
+
+$$s_z\cdot C_{gd}\cdot V_{gs} = g_m \cdot V_{gs}$$
+$$s_z = g_m / C_{gd}$$
+
+(Aucun courant dans la branche de droite)
+
+\subsubsection{$R_{sig}'$ très faible}
+
+$$R_{sig}' \approx 0$$
+
+$$f_H \approx \frac{1}{2\pi (C_{gd} + C_L) R_L'}$$
+
+$f_t$ : Fréquence de gain unitaire (ici, produit gain - bande passante)
+
+$$f_t = |A_M|\cdot f_H = \frac{g_m}{2\pi (C_{gd} + C_L)}$$
+
+
+\subsection{Réponse haute fréquence du CG}
+
+\begin{center} \includegraphics[scale=0.4]{images/cg-freq.png} \end{center}
+
+$$f_{P1} = \frac{1}{2\pi C_{gs}\left(R_{sig}||\frac{1}{g_m}\right)}$$
+
+$$f_{P2} = \frac{1}{2\pi (C_{gd} + C_L)R_L}$$
+
+En général $f_{P2} << f_{P1}$, mais $>> CS$ (bande plus large)
+
+$$ f_H = \frac{1}{\left[2\pi \left(C_{gs} R_{gs} + \left(C_{gs} + C_L\right)R_{gd}\right)\right]} $$
+
+$$R_{gs} = R_{sig}||R_{in} \qquad ; \qquad R_{gd} = R_L||R_o$$
+$$R_{in} = \frac{r_o + R_L}{1 + g_m r_o} \qquad ; \qquad R_o = r_o + R_{sig} + (g_m r_o) R_{sig}$$
+
+
+\subsection{Réponse haute fréquence de l'émetteur suiveur}
+
+<...>
+
+
 
 
 
