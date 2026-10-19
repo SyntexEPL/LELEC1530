@@ -747,7 +747,28 @@ $$R_{in} = \frac{r_o + R_L}{1 + g_m r_o} \qquad ; \qquad R_o = r_o + R_{sig} + (
 
 \subsection{Réponse haute fréquence de l'émetteur suiveur}
 
-<...>
+Dans la bande passante, on peut trouver
+
+$$R_{in} = (\beta + 1)(r_e + R_L)$$
+et $R_o = r_e$ (la résistance du modèle en T)
+
+$$A_{vo} \approx 1 \qquad ; \qquad G_v = \frac{v_i}{v_{sig}} \times A_v \approx \frac{R_{in}}{R_{in} + R_{sig}}$$
+
+\medskip
+
+\textbf{Réponse HF} :
+
+\begin{center} \includegraphics[scale=0.4]{images/em-suiv-hf.png} \end{center}
+
+On a un zéro :
+$$s_Z = -\frac{g_m + (1/r_\pi)}{C_\pi}$$
+$$\omega_Z = \frac{1}{C_\pi r_e}$$
+
+On a un pole haute fréquence :
+$$f_H = 1/[2\pi(C_\mu R_\mu + C_\pi R_\pi)]$$
+$$R_\mu = R_{sig}'||R_{in} \qquad ; \qquad R_\pi = \frac{R_{sig}' + R_L'}{1 + \frac{R_{sig}'}{r_\pi} + \frac{R_L'}{r_e}}$$
+
+
 
 
 
