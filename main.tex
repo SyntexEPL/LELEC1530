@@ -24,6 +24,11 @@
 
 \break
 
+\break
+\refstepcounter{part}              % passe à la partie suivante
+\part*{Analogique}                  % titre non numéroté
+\addcontentsline{toc}{part}{Analogique}
+
 \section{Introduction}
 
 \subsection{Conventions pour courants et tensions}
@@ -510,6 +515,10 @@ $$I_C = \underbrace{I_C}_\text{DC} + \underbrace{\frac{I_C}{V_T}\cdot v_{be}}_\t
 
 $$\boxed{g_m \equiv \frac{\partial i_C}{\partial v_{BE}}\Bigg|_{i_C\equiv I_C} = \frac{I_C}{V_T}}$$
 
+(Pour les bipolaires $V_T = 26\unit{m\volt}$ à 25°C)
+
+\medskip
+
 Résistance (d'entrée) de base et d'émetteur :
 
 $$r_\pi \equiv \frac{v_{be}}{i_b} = \frac{\beta}{g_m} = \frac{V_T}{I_B}$$
@@ -769,9 +778,70 @@ $$f_H = 1/[2\pi(C_\mu R_\mu + C_\pi R_\pi)]$$
 $$R_\mu = R_{sig}'||R_{in} \qquad ; \qquad R_\pi = \frac{R_{sig}' + R_L'}{1 + \frac{R_{sig}'}{r_\pi} + \frac{R_L'}{r_e}}$$
 
 
+\break
+\refstepcounter{part}              % passe à la partie suivante
+\part*{Digital}                  % titre non numéroté
+\addcontentsline{toc}{part}{Digital}
 
+Les circuits digitaux sont basé sur un élément simple, un interrupteur $0$ ou $1$.
 
+On peut utiliser un MOS (Cut-off : OFF, Saturation/Triode : ON)
 
+\begin{center} \includegraphics[scale=0.18]{images/logic-gate-1.png} \end{center}
+\begin{center} \includegraphics[scale=0.18]{images/logic-gate-2.png} \end{center}
+
+\section{Transistor MOS}
+
+\subsection{Transistor MOS comme interrupteur non-idéal}
+
+Le MOS à différentes capacités parasites, on considère en particulier $C_{GS}$ et $C_{GD}$
+
+On suppose que la capacité de l'oxyde $C_{OX}$ se séapre entre drain et source équitablement
+$$C_{GS} = C_{GD} = \frac{C_{OX}}{2}$$
+
+$C_{OX}$ dépend de la technologie et des dimensions du transistor : $C_{OX} = C_{OX}' \cdot W \cdot L$
+
+\begin{itemize}
+    \item $V_{GS} = 0$ : La capacité ne peut pas se décharger
+    \item $V_{GS} = VDD$ : La capacité se décharge dans le MOS
+\end{itemize}
+
+On suppose que la décharge est linéaire (résistance $R_0$)
+
+\begin{align*}
+R_0 &= \frac{VDD}{\frac{KP_N}{2} \frac{W}{L} (VDD - V_T)^2} = R'_N \frac{L}{W} \\
+R_0 &= R'_N \frac{L}{W} = \frac{VDD}{I_{D,sat}}
+\end{align*}
+
+Capacité de Miller : Tout les petits circuits ont une capacité entre l'entrée et la sortie
+
+On peut trouver la capacité $C_{in}$ et $C_{out}$ :
+$$C_{in} = 2C_{GD} + C_{GS} = \frac{3}{2} C_{OX}$$
+$$C_{out} = 2C_{GD} = C_{OX}$$
+
+\begin{center} \includegraphics[scale=0.18]{images/miller-cap.png} \end{center}
+
+\subsection{Délai}
+
+$$\tau = R\cdot C$$
+
+Délai de propagation ($50\%$ IN à $50\%$ OUT) : $t_{PLH} = t_{PHL} \approx 0.7\tau$
+
+Temps de montée ($10\%$ à $90\%$) : $t_r = t_f = t_{LH} = t_{HL} \approx 2.2\tau$
+
+\begin{center} \includegraphics[scale=0.3]{images/delai-digi.png} \end{center}
+
+En utilisant les équations précédentes, on trouve 
+$$\tau = R \cdot C = \frac{2L \cdot VDD}{KP_{N} \cdot W \cdot (VDD-V_{T})^2} \cdot C'_{OX} \cdot W \cdot L = \frac{2C'_{OX} \cdot VDD \cdot L^2}{KP_{N} \cdot (VDD-V_{T})^2}$$
+
+Vue digitale :
+
+\begin{itemize}
+    \item Le \textbf{délai de propagation} ($t_{pd}$), le temps maximum nécessaire pour que la sortie change après un changement à l'entrée
+    \item Le \textbf{délai de contamination} ($t_{cd}$), le temps minimum nécessaire pour que la sortie commence à changer après un changement à l'entrée
+\end{itemize}
+
+\begin{center} \includegraphics[scale=0.2]{images/delai-digital.png} \end{center}
 
 
 \end{document}
