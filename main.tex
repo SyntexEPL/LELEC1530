@@ -790,6 +790,10 @@ On peut utiliser un MOS (Cut-off : OFF, Saturation/Triode : ON)
 \begin{center} \includegraphics[scale=0.18]{images/logic-gate-1.png} \end{center}
 \begin{center} \includegraphics[scale=0.18]{images/logic-gate-2.png} \end{center}
 
+Théorème De Morgan :
+$$\overline{x.y} = \bar{x}+\bar{y}$$
+$$\overline{x + y} = \bar{x}.\bar{y}$$
+
 \section{Transistor MOS}
 
 \subsection{Transistor MOS comme interrupteur non-idéal}
@@ -821,6 +825,15 @@ $$C_{out} = 2C_{GD} = C_{OX}$$
 
 \begin{center} \includegraphics[scale=0.18]{images/miller-cap.png} \end{center}
 
+\subsection{Logique CMOS}
+
+Pass gate : On utilise la grille pour controler l'état de l'interrupteur
+
+\begin{itemize}
+    \item NMOS : Lorsque la grille est à $0$, l'interrupteur est éteint (noté avec un symbol mos simple sans la flèche)
+    \item PMOS : Lorsque la grille est à $0$, l'interrupteur est allumé (noté avec un symbol mos et un petit rond à la grille)
+\end{itemize}
+
 \subsection{Délai}
 
 $$\tau = R\cdot C$$
@@ -834,6 +847,8 @@ Temps de montée ($10\%$ à $90\%$) : $t_r = t_f = t_{LH} = t_{HL} \approx 2.2\t
 En utilisant les équations précédentes, on trouve 
 $$\tau = R \cdot C = \frac{2L \cdot VDD}{KP_{N} \cdot W \cdot (VDD-V_{T})^2} \cdot C'_{OX} \cdot W \cdot L = \frac{2C'_{OX} \cdot VDD \cdot L^2}{KP_{N} \cdot (VDD-V_{T})^2}$$
 
+(En pass gate, on a des nmos et des pmos, donc deux constantes de temps $\tau_N$ et $\tau_P$)
+
 Vue digitale :
 
 \begin{itemize}
@@ -842,6 +857,17 @@ Vue digitale :
 \end{itemize}
 
 \begin{center} \includegraphics[scale=0.2]{images/delai-digital.png} \end{center}
+
+\section{Logique combinational et sequential}
+
+\begin{itemize}
+    \item \textbf{Combinational} : La sortie dépend uniquement du state actuel d'entrée (aucune mémoire)
+    \item \textbf{Sequential} : La sortie dépend du state actuel d'entrée, et des states précédents (mémoire)
+\end{itemize}
+
+\begin{center} \includegraphics[scale=0.2]{images/sr-latch.png} \end{center}
+\begin{center} \includegraphics[scale=0.2]{images/d-latch.png} \end{center}
+D flip-flop : Comme une D latch, mais que sur un rising edge de la clock
 
 
 \end{document}
