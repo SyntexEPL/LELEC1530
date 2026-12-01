@@ -869,5 +869,112 @@ Vue digitale :
 \begin{center} \includegraphics[scale=0.2]{images/d-latch.png} \end{center}
 D flip-flop : Comme une D latch, mais que sur un rising edge de la clock
 
+\section{Processeur}
+
+\begin{itemize}
+    \item ALU (calculs)
+    \item Mémoire (Registres + Cache + RAM)
+    \item Controle (Fetch - Decode - Execute - ...)
+\end{itemize}
+
+(Cette partie n'est pas complète car je connais déjà cette matière, je n'ai donc pas pris le temps de noter le cours. Si quelqu'un souhaite contribuer et faire cette section, n'hésitez pas)
+
+\break
+\refstepcounter{part}              % passe à la partie suivante
+\part*{Ampli-op}                  % titre non numéroté
+\addcontentsline{toc}{part}{Ampli-op}
+
+\section{Miroir de courant}
+
+\begin{center} \includegraphics[scale=0.2]{images/miroir-courant.png} \end{center}
+
+$$I_{D1} = \frac{1}{2} k_N \frac{W_1}{L_1}(V_{GS} - V_T)^2 \qquad ; \qquad I_{D2} = \frac{1}{2} k_N \frac{W_2}{L_2} (V_{GS} - V_T)^2$$
+
+$Q_1$ est \textbf{connecté en diode} (grille et sources sont connectés), il n'y a pas de courant de grille.
+
+$$I_{REF} = \frac{VDD - V_{GS}}{R} = I_{D1}$$
+
+On a donc
+$$\frac{I_o}{I_{REF}} = \frac{W_2/L_2}{W_1/L_1}$$
+
+Cela fonctionne tant que $Q_2$ est en saturation, la tension de drain de $Q_2$ doit être plus haut que $v_{OV}$ ($100-200 \: mV$) :
+$$V_o \geq v_{OV}$$
+
+Avec l'effet d'Early, on a
+$$I_o = \frac{W_2/L_2}{W_1/L_1} I_{REF} \left(1 + \frac{V_o - V_{GS}}{V_{A2}}\right)$$
+
+\subsection{Petit signal}
+
+\begin{center} \includegraphics[scale=0.3]{images/miroir-petit-signal.png} \end{center}
+
+$$R_{in} = r_{o1} // \frac{1}{g_{m1}} \approx \frac{1}{g_{m1}} \qquad ; \qquad R_{out} = r_{o2}$$
+
+$$A_{is} = \frac{g_{m2} v_{gs}}{i_i} \approx \frac{g_{m2} i_i / g_{m1}}{i_i} = \frac{g_{m2}}{g_{m1}} = \frac{W_2/L_2}{W_1/L_1}$$
+
+
+\section{Cellule de gain basique}
+
+La cellule de gain basique est un amplificateur en source commune, avec une source de courant au drain.
+
+\begin{minipage}[c]{0.38\textwidth}
+\begin{center} \includegraphics[scale=0.23]{images/gain-basic.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.58\textwidth}
+\begin{itemize}
+    \item DC : On suppose que le MOS est en saturation
+    \item AC : La source de courant est une résistance infinie, on a donc
+    $$R_{in} = \infty \quad ; \quad A_{v0} = -g_m r_o \quad ; \quad R_o = r_o$$
+    $$g_m = \sqrt{2\mu_n C_{ox} (W/L)}\sqrt{I}$$
+    $$r_o = \frac{V_A}{I} = \frac{V_A'L}{I}$$
+    $$\Rightarrow A_{v0} = -\frac{V_A'\sqrt{2\mu_n C_{ox}(WL)}}{\sqrt{I}}$$
+\end{itemize}
+\end{minipage}
+
+En réalité on a toujours une résistance parasite de charge $r_{o2}$ en parallèle avec la source de courant (en parallèle avec $r_{o1}$ en petit signal)
+
+\medskip
+
+On peut utiliser un PMOS au lieu d'une source de courant (plus sa résistance) comme charge. Dans ce cas on a
+
+$$I = \frac{1}{2} k_p \frac{W_2}{L_2}(VDD - V_G - |V_{Tp}|)^2 \qquad ; \qquad r_{o2} = \frac{|V_{A2}}{I}$$
+
+\medskip
+
+En supposant que $r_{o1} = r_{o2} = r_o$
+$$A_{V0} = \frac{v_o}{v_i} = -g_m(r_{o1}//r_{o2}) = -\frac{1}{2}g_mr_o$$
+
+Pour augmenter le gain, il faut augmenter la résistance du transistor et de charge. On utilise un buffer de courant, qui passe la valeur du courant mais augemente la résistance (contrairement au buffer de tension qui passe la tension mais diminue la résistance). 
+
+
+\section{Amplificateur à grille commune (buffer de courant)}
+
+On a un gain en courant de $1$, une résistance d'entrée faible, et une grande résistance de sortie.
+
+<slide 19-21>
+
+\section{Cascode}
+
+Lorsque le buffer de courant est ajouté à un autre circuit (la cellule de gain en source commune par exemple), on dit qu'on cascode la circuit.
+
+\begin{center} \includegraphics[scale=0.18]{images/cascode.png} \end{center}
+
+Le courant est le même, mais la résistance est multipliée par $K$
+
+<slide 24-26>
+
+\subsection{Cascoder deux fois}
+
+Problèmes :
+\begin{itemize}
+    \item On a besoin d'une autre tension de polarisation pour $Q_3$
+    \item On a aussi besoin d'une double source de courant cascode pour avoir l'effet complet
+    \item Il faut toujours $V_{DS} > V_{DS,sat}$
+\end{itemize}
+
+\subsection{Améliorer un miroir de courant avec cascode}
+
+\begin{center} \includegraphics[scale=0.2]{images/miroir-cascode.png} \end{center}
+
 
 \end{document}
