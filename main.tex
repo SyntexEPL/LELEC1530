@@ -951,7 +951,22 @@ Pour augmenter le gain, il faut augmenter la résistance du transistor et de cha
 
 On a un gain en courant de $1$, une résistance d'entrée faible, et une grande résistance de sortie.
 
-<slide 19-21>
+\begin{center} \includegraphics[scale=0.25]{images/buffer-courant-1.png} \end{center}
+
+On entre par la source et on sort au drain. 
+
+\subsection{Résistance d'entrée}
+
+\begin{center} \includegraphics[scale=0.2]{images/buffer-courant-2.png} \end{center}
+
+Par le modèle petit signal en T, en supposant que $g_m r_o >> 1$, on trouve
+$$R_{in} = \frac{r_o + R_L}{1 + g_m r_o} \approx \frac{1}{g_m} + \frac{R_L}{g_mr_o} = \frac{1}{g_m} + \frac{R_L}{A_O}$$
+
+\subsection{Résistance de sortie}
+
+Avec un raisonnement similaire, on obtient
+$$R_{out} \approx r_o(1 + g_m R_S) \approx A_0 R_S$$
+
 
 \section{Cascode}
 
@@ -961,7 +976,36 @@ Lorsque le buffer de courant est ajouté à un autre circuit (la cellule de gain
 
 Le courant est le même, mais la résistance est multipliée par $K$
 
-<slide 24-26>
+\subsection{Cas idéal ($R_{load} = \infty$)}
+
+\begin{center} \includegraphics[scale=0.2]{images/cascode-ideal.png} \end{center}
+
+On a :
+$$A_{vo} = \frac{v_o}{v_i} = -g_{m1}R_o$$
+$$K = g_{m2} r_{o2} \quad \Rightarrow \quad R_o \approx (g_{m2}r_{o2})r_{o1} \quad \Rightarrow \quad A_{vo} = -g_{m1} (r_{o1} g_{m2} r_{o2})$$
+
+Si $g_{m1} = g_{m2} = g_m$ et $r_{o1} = r_{o2} = r_o$ alors
+$$A_{vo} = -(g_mr_o)^2 = - A_0^2$$
+
+\subsection{Cas réel avec une charge de courant}
+
+\begin{center} \includegraphics[scale=0.2]{images/cascode-real.png} \end{center}
+
+On a une résistance de charge $R_L = r_{o3}$, en supposant $R_L << R_o$, le gain devien
+$$A_v = -g_{m1}(R_o//R_L) = -g_{m1}(g_{m2}r_{o2}r_{o1}//r_{o3}) \approx -g_{m1}r_{o3}$$
+
+On est au gain de l'amplificateur source commune, on a donc perdu cet avantage, mais il y a d'autres avantages comme la bande passante.
+
+\subsection{Cascoder les sources de courants}
+
+On peut aussi cascoder la source de courant
+
+\begin{center} \includegraphics[scale=0.2]{images/cascode-current.png} \end{center}
+
+On a $R_{op} = (g_{m3}r_{o3})r_{o4}$, si on considère qu'on a des transistors identiques :
+$$A_v = -g_{m1}(g_{m2}r_{o2}r_{o1}//g_{m3}r_{o3})r_{o4} = -\frac{1}{2}g_m r_o^2 = -\frac{1}{2} A_o^2$$
+
+
 
 \subsection{Cascoder deux fois}
 
@@ -974,7 +1018,7 @@ Problèmes :
 
 \subsection{Améliorer un miroir de courant avec cascode}
 
-\begin{center} \includegraphics[scale=0.2]{images/miroir-cascode.png} \end{center}
+\begin{center} \includegraphics[scale=0.17]{images/miroir-cascode.png} \end{center}
 
 
 \end{document}
