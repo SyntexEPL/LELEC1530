@@ -1021,4 +1021,148 @@ Problèmes :
 \begin{center} \includegraphics[scale=0.17]{images/miroir-cascode.png} \end{center}
 
 
+\section{Paire différentielle MOS}
+
+On veut prendre comme entrée une différence entre deux tensions. On appelle ca la rejection du mode commun (common-mode rejection), puisqu'on ignore la partie commune à la masse.
+
+
+\begin{center} \includegraphics[scale=0.23]{images/mos-differential.png} \end{center}
+
+La structure doit être faite pour que les MOS n'entre pas dans la région triode
+
+\subsection{Tension de mode commun}
+
+On considère une tension de mode commun appliquée au grilles ($v_{G1} = v_{G2} = V_{CM}$)
+
+On a $V_S = V_{CM} - V_{GS}$, le courant est spéparé équitablement entre les deux transistors, chacun à
+$$\frac{I}{2} = \frac{1}{2}k'_n \frac{W}{L}(V_{GS}-V_T)^2$$
+On a donc
+$$V_{OV} = \sqrt{\frac{I}{k'_n(W/L)}}$$
+
+La tension au deux drains est la même :
+$$v_{D1} = v_{D2} = VDD - \frac{I}{2}R_D$$
+
+On peut calculer les tensions de mode commun minimum et maximum :
+$$\boxed{V_{CM\text{max}} = V_t + VDD + \frac{I}{2}R_D \qquad ; \qquad V_{CM\text{min}} = V_{OV} - VSS + V_{CS} + V_t}$$
+(avec $V_{CS}$ la tension minimum aux bornes de la source de courant pour qu'elle fonction)
+
+\subsection{Tension de mode différentiel}
+
+On suppose la grille de $Q_2$ mise à la masse, et on applique une tension $v_{id}$ à la grille de $Q_1$
+$$v_{id} = v_{GS1} - v_{GS2}$$
+
+Quel est la valeur de $v_{id}$ qui fait que tout le courant va dans $Q_1$ ?
+
+$$I = \frac{1}{2}(k'_N \frac{W}{L}(v_{GS1} - V_T)^2) \qquad \Rightarrow \quad v_{GS1} = V_T + \sqrt{\frac{2I}{k'_N(W/L)}} = V_T + \sqrt{2}V_{OV}$$
+
+On prend la limite de saturation de $Q_2$ : $V_{GS2} = V_T$, on a donc
+$$V_{id,\text{max}} = v_{GS1} + \underbrace{v_S}_{-V_{GS2}} = V_T + \sqrt{2} V_{OV} - V_T = \sqrt{2}V_{OV}$$
+En faisant un raisonnement similaire pour $v_{id}$ négatif, on obtient au total
+$$\boxed{-\sqrt{2}V_{OV} \leq v_{id} \leq \sqrt{2} V_{OV}}$$
+
+En pratique, on limite l'entrée différentielle à des petites valeurs pour n'avoir qu'une faible variation de courant dans les deux transistors
+
+\subsection{Opération en grand signal}
+
+Par un long calcul (pas vu dans ce cours), on peut trouver les courants de drain en fonction de la tension différentielle d'entrée $v_{id}$
+$$i_{D1} = \frac{I}{2} + \left(\frac{I}{V_{OV}}\right)\left(\frac{v_{id}}{2}\right) \sqrt{1 - \left(\frac{v_{id}/2}{V_{OV}}\right)^2}$$
+$$i_{D2} = \frac{I}{2} - \left(\frac{I}{V_{OV}}\right)\left(\frac{v_{id}}{2}\right) \sqrt{1 - \left(\frac{v_{id}/2}{V_{OV}}\right)^2}$$
+
+Si on a $v_{id}/2 << V_{OV}$, on trouve
+$$i_{D1} \approx \frac{I}{2} + \left(\frac{I}{V_{OV}}\right)\left(\frac{v_{id}}{2}\right) \quad ; \quad i_{D2} \approx \frac{I}{2} - \left(\frac{I}{V_{OV}}\right)\left(\frac{v_{id}}{2}\right)$$
+
+$\frac{I}{V_{OV}}$ correspond au $g_m$ des transistors avec un courant de polarisation $I_D/2$
+
+\subsection{Opération en petit signal}
+
+On a à la fois une tension de mode commun $V_{CM}$ et une tension différentielle
+$$v_{G1} = V_{CM} + \frac{1}{2} v_{id} \qquad ; \qquad v_{G2} = V_{CM} - \frac{1}{2} v_{id}$$
+La sortie peut être prise dans un des drains (avec un offset de $VDD - (I/2)R_D$), ou en différentiel sur les deux drains
+
+\begin{center} \includegraphics[scale=0.23]{images/mos-diff-petit-signal.png} \end{center}
+
+Sur \textbf{un seul} des drains (sortie simple) :
+$$\frac{v_{o1}}{v_{id}} = -\frac{1}{2} g_m R_D \qquad \text{ou} \qquad \frac{v_{o2}}{v_{id}} = \frac{1}{2} g_m R_D$$
+En mode \textbf{différentiel} :
+$$A_D \equiv \frac{v_{od}}{v_{id}} = \frac{v_{o2} - v_{o1}}{v_{id}} = g_m R_D$$
+On a bien un gain 2 fois plus grand
+
+\subsection{Source de courant comme charge}
+
+\begin{minipage}[c]{0.45\textwidth}
+    \begin{center} \includegraphics[scale=0.17]{images/mos-commun-charge-courant.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.5\textwidth}
+    $$A_D \equiv \frac{v_{od}}{v_{id}} = g_{m1}(r_{o1} // r_{o3})$$
+\end{minipage}
+
+\subsection{Cascode}
+
+\begin{minipage}[c]{0.4\textwidth}
+    \begin{center} \includegraphics[scale=0.17]{images/mos-commun-cascode.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.55\textwidth}
+    $$A_D \equiv \frac{v_{od}}{v_{id}} = g_{m1}(R_{ON} // R_{OP})$$
+    $$R_{ON} = (g_{m1} r_{o3})r_{o1} \qquad ; \qquad R_{OP} = (g_{m5}r_{o5})r_{o7}$$
+\end{minipage}
+
+
+\subsection{Rejection du mode commun}
+
+On modèle les non-idéalités avec une résistance $R_{SS}$ en parallèle avec la source de courant idéale. On suppose aussi qu'il y a une perturbation $v_{icm}$ ajoutée aux deux entrées.
+
+Pour simplifier l'analyse, on coupe la source de courant et les entrées, on trouve (on néglige $r_0$) :
+
+\begin{minipage}[c]{0.4\textwidth}
+\begin{center} \includegraphics[scale=0.23]{images/common-mode-rejection.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.55\textwidth}
+    $$v_{icm} = \frac{i}{g_m} + 2iR_{SS} \Rightarrow i = \frac{v_{icm}}{1/g_m + 2R_{SS}}$$
+    $$v_{o1} = v_{o2} = -R_D i = -\frac{R_D}{1/g_m + 2R_{SS}}v_{icm}$$
+    On peut trouver la "corruption" de $v_{icm}$ dans chaque branche :
+    $$\frac{v_{o1}}{v_{icm}} = \frac{v_{o2}}{v_{icm}} \approx -\frac{R_D}{2R_{SS}}$$
+
+    Une partie de $v_{icm}$ va dans chaque branche, mais la sortie \textbf{différentielle} n'est pas affectée
+\end{minipage}
+
+\medskip
+
+Si le $R_D$ de $Q_2$ vaut $R_D+\Delta R_D$, on obtient un gain de mode commun :
+$$A_{cm} \equiv \frac{v_{od}}{v_{icm}} = \frac{\Delta R_D}{2R_{SS}}$$
+
+On définit le CMRR (Common Mode Rejection Ratio) :
+$$CMRR = \frac{|A_d|}{|A_{cm}|} = \frac{2g_m R_{SS}}{\frac{\Delta R_D}{R_D}}$$
+
+Si c'est les transistors qui n'ont pas le même $g_m$ :
+$$CMRR = \frac{2g_mR_{SS}}{\frac{\Delta g_m}{g_m}}$$
+
+\subsection{Miroir de courant comme charge}
+
+Avec la source de courant, on a juste $I/2$ dans chaque branche, aucun courant de sortie (en théorie)
+
+Comportement différentiel (I éteint) :
+
+\begin{minipage}[c]{0.5\textwidth}
+\begin{center} \includegraphics[scale=0.2]{images/differentiel-miroir.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+    Les courants de mode commun s'annule, et les courants différentielles s'additionnent
+\end{minipage}
+
+Si on prend en compte $r_o$, la paire différentielle n'est plus équilibrée car $R_{Out}$ de $Q_3$ et $Q_4$ ne sont pas les même.
+
+On ne peut donc pas utiliser juste la moitiée du circuit pour calculer le gain. On peut montrer que
+\begin{itemize}
+    \item $G_m = g_{m1,2}$ avec $g_{m1,2}$ la transconductance des transistors $Q_1$ et $Q_2$
+    \item $R_o = r_{o2} // r_{o4}$ 
+\end{itemize}
+$$A_d = G_m R_o$$
+
+Ce qui est équivalent au gain vu précédemment ($\frac{1}{2} g_m r_o$) si $g_m = g_{m1,2}$ et $r_o = r_{o2} = r_{o4}$
+
+
 \end{document}
