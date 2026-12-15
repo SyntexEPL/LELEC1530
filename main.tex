@@ -1165,4 +1165,70 @@ $$A_d = G_m R_o$$
 Ce qui est équivalent au gain vu précédemment ($\frac{1}{2} g_m r_o$) si $g_m = g_{m1,2}$ et $r_o = r_{o2} = r_{o4}$
 
 
+\section{Configuration d'ampli-op}
+
+\begin{center} \includegraphics[scale=0.2]{images/two-stage-opamp.png} \end{center}
+
+\subsection{Plage d'entrée de mode commun et amplitude de sortie}
+
+On note $V_{ICM}$ la tension de mode commun de l'entrée
+
+$$-VSS + V_{OV3} + V_{Tn} - V_{Tp} \leq V_{ICM} \leq VDD - |V_{Tp}| - |V_{OV1}| - |V_{OV5}|$$
+
+$$-VSS + V_{OV6} \leq v_o \leq VDD - |V_{OV7}|$$
+
+\subsection{Gain en tension DC}
+
+\begin{center} \includegraphics[scale=0.2]{images/opamp-dc-gain.png} \end{center}
+
+$R_{in} \approx \infty$ (grille de $Q_1$ et $Q_2$)
+
+\textbf{Pour l'étage différentiel} :
+$$G_{m1} = g_{m1,2} = \frac{I}{|V_{OV1}|} \qquad ; \qquad R_1 = r_{o2}//r_{o4}$$
+avec $r_{o2} = \frac{|V_{A2}|}{I_D} \quad , \quad r_{o4} = \frac{|V_{A4}|}{I_D}$
+
+On a donc un gain de
+$$A_1 = G_{m1} R_1 = \frac{\frac{-2}{|V_{OV1}|}}{\frac{1}{|V_{A2}|} + \frac{1}{|V_{A4}|}}$$
+
+\textbf{Pour l'étage de gain} :
+$$G_{m1} = g_{m6} = \frac{2I_d}{|V_{OV6}|} \qquad ; \qquad R_1 = r_{o6}//r_{o7}$$
+avec $r_{o6} = \frac{V_{A6}}{I_D} \quad , \quad r_{o7} = \frac{|V_{A7}|}{I_D}$
+
+On a un gain de
+$$A_2 = G_{m2}R_2 = \frac{\frac{-2}{|V_{OV6}|}}{\frac{1}{|V_{A6}|} + \frac{1}{|V_{A7}|}}$$
+
+\textbf{Le gain total vaut donc} :
+$$A = G_{m1} R_1 G_{m2} R_2 = g_{m1,2}(r_{o2} // r_{o4})g_{m6}(r_{o6}//r_{o7}) \approx (g_mr_o)^2$$
+
+La résistance de sortie est principalement celle de l'étage de gain $(r_{o6}//r_{o7})$
+
+\subsection{Réponse en fréquence}
+
+On peut considérer $C_2 << C_L$, on remplace donc $C_2$ par $C_L$
+
+On va utiliser les impédances $1/sC_C$, $1/sC_1$ et $1/sC_L$ des capacités
+
+Au noeud D2 (voir schéma au dessus) :
+$$G_{m1}V_{id} + \frac{V_{i2}}{R_1} + sC_1 V_{i2} + sC_C(V_{i2} - V_o) = 0$$
+Au noeud D6 :
+$$G_{m2}V_{i2} + \frac{V_o}{R_2} + sC_2V_o + sC_C(V_{i2} - V_o) = 0$$
+
+On trouve $V_{i2}$ en fonction de $V_o$ avec la première équation, et avec la deuxième équation on trouve :
+$$\frac{V_o}{V_{id}} = \frac{G_{m1}(G_{m2} - sC_C)R_1 R_2}{1 + s(C_1R_1 + C_2R_2 + C_C(G_{m2}R_1R_2 + R_1 + R_2)) + s^2(C_1 C_2 + C_C(C_1 + C_2)) R_1 R_2}$$
+
+On trouve un zéro : $G_{m2} - s_Z C_C = 0 \quad \Rightarrow \quad \omega_Z = \frac{G_{m2}}{C_C}$
+
+Pour les poles, on utilise la fonction de transfert générique pour un système du second ordre :
+$$D(s) = \left(1 + \frac{s}{\omega_{p1}}\right)\left(1 + \frac{s}{\omega_{p2}}\right) = 1 + s\left(\frac{1}{\omega_{p1}} + \frac{1}{\omega_{p2}}\right) + s^2 \left(\frac{1}{\omega_{p1}\omega_{p2}}\right) \approx 1 + \frac{s}{\omega_{p1}} + \frac{s^2}{\omega_{p1}\omega_{p2}}$$
+(approximation valide pour $\omega_{p1} << \omega_{p2}$)
+
+On trouve donc les poles (en faisant les hypothèses que $R_1$ et $R_2$ sont du même ordre de grandeur, que $C_1 << C_C$, $G_{m2}R_2 >> 1$ et $C_1 << C_2$) :
+$$\omega_{p1} = \frac{1}{R_1(C_1 + C_C(1 + G_{m2}R_2) + R_2(C_2 + C_C))} \approx \frac{1}{R_1 C_C G_{m2}R_2}$$
+$$\omega_{p2} = \frac{G_{m2}C_C}{C_1C_2 + C_C(C_1 + C_2)} \approx \frac{G_{m2}}{C_2}$$
+
+<slide 17,18>
+
+<slide 23 (tradeoffs)>
+
+
 \end{document}
