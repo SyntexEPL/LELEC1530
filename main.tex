@@ -1204,9 +1204,9 @@ La résistance de sortie est principalement celle de l'étage de gain $(r_{o6}//
 
 \subsection{Réponse en fréquence}
 
-On peut considérer $C_2 << C_L$, on remplace donc $C_2$ par $C_L$
+On peut considérer $C_2 << C_L$, on remplace donc $C_L$ et $C_2$ par juste $C_2$
 
-On va utiliser les impédances $1/sC_C$, $1/sC_1$ et $1/sC_L$ des capacités
+On va utiliser les impédances $1/sC_C$, $1/sC_1$ et $1/sC_2$ des capacités
 
 Au noeud D2 (voir schéma au dessus) :
 $$G_{m1}V_{id} + \frac{V_{i2}}{R_1} + sC_1 V_{i2} + sC_C(V_{i2} - V_o) = 0$$
@@ -1226,9 +1226,22 @@ On trouve donc les poles (en faisant les hypothèses que $R_1$ et $R_2$ sont du 
 $$\omega_{p1} = \frac{1}{R_1(C_1 + C_C(1 + G_{m2}R_2) + R_2(C_2 + C_C))} \approx \frac{1}{R_1 C_C G_{m2}R_2}$$
 $$\omega_{p2} = \frac{G_{m2}C_C}{C_1C_2 + C_C(C_1 + C_2)} \approx \frac{G_{m2}}{C_2}$$
 
-<slide 17,18>
 
-<slide 23 (tradeoffs)>
+\subsubsection{Choix de $C_C$}
+
+On veut que le gain décroisse de façon uniforme à $20 \: dB/dec$ depuis la bande passante jusqu'à la fréquence de gain unitaire $\omega_t$
+
+Pour trouver $\omega_t$, on multiple juste $\omega_{p1}$ par le gain :
+$$\omega_t = \omega_{p1}G_{m1}G_{m2}R_1R_2 = \frac{G_{m1}G_{m2}R_1R_2}{R_1C_CG_{m2}R_2} = \frac{G_{m1}}{C_C}$$
+On trouve deux conditions :
+$$\omega_t < \omega_Z : \frac{G_{m1}}{C_C} < \frac{G_{m2}}{C_C} \rightarrow G_{m1} < G_{m2} \qquad ; \qquad \omega_t < \omega_{p1} : \frac{G_{m1}}{C_C} < \frac{G_{m2}}{C_2}$$
+
+
+
+\subsection{Considérations de design}
+
+On a un tradeoff pour $|V_{OV}|$, les baisser augmente le gain, la plage de mode commun d'entrée, et l'amplitude de sortie, mais ca dégrade les performances haute fréquence en baissant la fréquence de transition (point GBW).
+
 
 
 \end{document}
