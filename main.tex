@@ -234,7 +234,7 @@ $$\boxed{v_{OV}  = v_{GS} - V_{tn}}$$
     \begin{itemize}
         \item \textbf{Saturation} : $ \quad v_{DS} \geq v_{OV} \Leftrightarrow v_{GD} \leq V_{tn}$
         
-        $$\boxed{i_D = \frac{1}{2} k_n' \frac{W}{L}v_{OV}^2 }\cdot \underbrace{(1 + \lambda_n\cdot v_{DS})}_\text{Effet d'Early}$$
+        $$\boxed{i_D = \underbrace{\frac{1}{2} k_n' \frac{W}{L}v_{OV}^2}_{i_D'} }\cdot \underbrace{(1 + \lambda_n\cdot v_{DS})}_\text{Effet d'Early}$$
 
         \item \textbf{Triode} : $ \quad v_{DS} < v_{OV} \Leftrightarrow v_{GD} > V_{tn}$
         
@@ -264,7 +264,7 @@ $$\boxed{|v_{OV}|  = v_{SG} - |V_{tp}|}$$
     \begin{itemize}
         \item \textbf{Saturation} : $ \quad v_{SD} \geq |v_{OV}| \Leftrightarrow v_{DG} \leq |V_{tp}|$
         
-        $$\boxed{i_D = \frac{1}{2} k_p' \frac{W}{L}v_{OV}^2 }\cdot \underbrace{(1 + |\lambda_p|\cdot v_{SD})}_\text{Effet d'Early}$$
+        $$\boxed{i_D = \underbrace{\frac{1}{2} k_p' \frac{W}{L}v_{OV}^2}_{i_D'} }\cdot \underbrace{(1 + |\lambda_p|\cdot v_{SD})}_\text{Effet d'Early}$$
 
         \item \textbf{Triode} : $ \quad v_{SD} < |v_{OV}| \Leftrightarrow v_{DG} > |V_{tp}|$
         
@@ -379,7 +379,7 @@ Pour un PMOS, S est au dessus (donc G représenté en dessous) et D en dessous. 
 
 Il faut rajouter l'effet Early, car il n'est pas négligable en AC
 
-$$\boxed{g_d \equiv \frac{\partial i_D}{\partial v_{DS}}\Bigg|_{V_{GS}, V_{DS}} = \lambda I_{D}}$$
+$$\boxed{g_d \equiv \frac{\partial i_D}{\partial v_{DS}}\Bigg|_{V_{GS}, V_{DS}} = \lambda I_D' \approx \lambda I_D}$$
 
 
 $$r_o = g_d^{-1} = \left(\frac{1}{2} k_n (V_{GS} - V_t)^2 \cdot \lambda\right)^{-1} = \frac{1}{\lambda \cdot I_D} = \frac{V_A}{I_D}$$
@@ -551,7 +551,7 @@ $$r_o = \left[\left.\frac{\partial i_C}{\partial v_{CE}}\right|_{v_{BE}=\text{cs
 
 $$r_o = \frac{V_A}{I_C'} \approx \frac{V_A}{I_C}$$
 
-$$\boxed{g_d = \lambda I_C}$$
+$$\boxed{g_d = \lambda I_C' \approx \lambda I_C}$$
 
 $$v_o = -g_m \cdot v_{be}\cdot (R_C || r_o)$$
 
