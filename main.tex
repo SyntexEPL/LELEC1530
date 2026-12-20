@@ -98,7 +98,12 @@ Pôle : $\omega_{3dB} = \omega_t / (1 + R_2/R_1)$
 
 \begin{center} \includegraphics[scale=0.5]{images/quadripole.png} \end{center}
 
-$$ \boxed{G_v = A_{vo} \frac{R_i}{R_i + R_s} \frac{R_L}{R_L + R_o}} $$
+$$R_{in} = \frac{v_i}{i_i}\Bigg|_{R_L=\infty}$$
+$$R_{out} \equiv \frac{v_x}{i_x}\Bigg|_{v_i=0}$$
+($v_x$ est une petite tension qu'on met à la sortie avec $v_i = 0$)
+$$A_{v0} \equiv \frac{v_o}{v_i}\Bigg|_{R_L=\infty}$$
+$$A_v = A_{vo} \frac{R_L}{R_L + R_{out}}$$
+$$G_v \equiv \frac{v_o}{v_{sig}} \Leftrightarrow G_v = \frac{R_{in}}{R_{in} + R_{sig}}\cdot A_{vo} \cdot \frac{R_L}{R_L + R_{out}}$$
 
 \subsection{Modèles de circuits pour amplificateurs}
 
@@ -374,7 +379,7 @@ Pour un PMOS, S est au dessus (donc G représenté en dessous) et D en dessous. 
 
 Il faut rajouter l'effet Early, car il n'est pas négligable en AC
 
-$$\boxed{g_d \equiv \frac{\partial i_D}{\partial v_{DS}}\Bigg|_{V_{GS}, V_{DS}} = \lambda I_{DS}}$$
+$$\boxed{g_d \equiv \frac{\partial i_D}{\partial v_{DS}}\Bigg|_{V_{GS}, V_{DS}} = \lambda I_{D}}$$
 
 
 $$r_o = g_d^{-1} = \left(\frac{1}{2} k_n (V_{GS} - V_t)^2 \cdot \lambda\right)^{-1} = \frac{1}{\lambda \cdot I_D} = \frac{V_A}{I_D}$$
@@ -423,7 +428,7 @@ $$G_v \equiv \frac{v_o}{v_{sig}} \Leftrightarrow G_v = \frac{R_{in}}{R_{in} + R_
 \section{Bipolaire}
 
 \begin{center} \includegraphics[scale=0.4]{images/bipolaire-symbol.png} \end{center}
-C : Collecteur $\qquad$ E : Emetter $\qquad$ B : Base
+C : Collecteur $\qquad$ E : Emetteur $\qquad$ B : Base
 
 \subsection{Modèle Ebers-Moll}
 
@@ -443,7 +448,7 @@ $$
 
 \bigskip
 
-En régime actif :
+\textbf{En régime actif} :
 $$v_{BE} > 0 \qquad v_{BC} < 0$$
 
 \begin{itemize}
@@ -644,11 +649,11 @@ On remplace $r_o$, $R_D$ et $R_L$ par $R_L' = R_L||R_D||r_o$
 
 \begin{center} \includegraphics[scale=0.4]{images/cs-mos-hf-2.png} \end{center}
 
-$$I_{gd} = s C_{gd} (1 + g_m R_L') V_gs = s C_{eq} V_{gs}$$
+$$I_{gd} = s C_{gd} \underbrace{(1 + g_m R_L') v_{gs}}_{v_{gs} - v_o} = s C_{eq} v_{gs}$$
 
 $$\rightarrow C_{eq} = C_{gd} ( 1 + g_m R_L' ) >> C_{gd} \text{ (effet Miller)}$$
 
-$$C_in = C_{gs} + C_{eq}$$
+$$C_{in} = C_{gs} + C_{eq}$$
 
 $$\boxed{\omega_H = \frac{1}{C_{in}\cdot R_{sig}'}}$$
 
@@ -803,22 +808,23 @@ $$\overline{x + y} = \bar{x}.\bar{y}$$
 
 Le MOS à différentes capacités parasites, on considère en particulier $C_{GS}$ et $C_{GD}$
 
-On suppose que la capacité de l'oxyde $C_{OX}$ se séapre entre drain et source équitablement
+On suppose que la capacité de l'oxyde $C_{OX}$ se sépare entre drain et source équitablement
 $$C_{GS} = C_{GD} = \frac{C_{OX}}{2}$$
 
 $C_{OX}$ dépend de la technologie et des dimensions du transistor : $C_{OX} = C_{OX}' \cdot W \cdot L$
 
+\medskip
+
+On modélise l'élement auquel le transistor est relié par une capacité :
+
 \begin{itemize}
-    \item $V_{GS} = 0$ : La capacité ne peut pas se décharger
-    \item $V_{GS} = VDD$ : La capacité se décharge dans le MOS
+    \item $V_{GS} = 0$ : Le transistor est bloquant : La capacité ne peut pas se décharger
+    \item $V_{GS} = VDD$ : Le transistor est passant : La capacité se décharge dans le MOS
 \end{itemize}
 
-On suppose que la décharge est linéaire (résistance $R_0$)
+On suppose que la décharge est linéaire (le mos est modélisé par une résistance $R_0$)
 
-\begin{align*}
-R_0 &= \frac{VDD}{\frac{KP_N}{2} \frac{W}{L} (VDD - \phi_T)^2} = R'_N \frac{L}{W} \\
-R_0 &= R'_N \frac{L}{W} = \frac{VDD}{I_{D,sat}}
-\end{align*}
+$$R_0 = \frac{VDD}{\frac{1}{2}k_n' \frac{W}{L} (VDD - V_t)^2} = R'_N \frac{L}{W} = \frac{VDD}{I_{D,sat}}$$
 
 Capacité de Miller : Tout les petits circuits ont une capacité entre l'entrée et la sortie
 
@@ -834,7 +840,12 @@ Pass gate : On utilise la grille pour controler l'état de l'interrupteur
 
 \begin{itemize}
     \item NMOS : Lorsque la grille est à $0$, l'interrupteur est éteint (noté avec un symbol mos simple sans la flèche)
+    
+    On l'utilise pour le réseau pull-down, sa source est donc connectée à la masse, et son drain à la sortie. Il permet de redescendre la tension de sortie à $0\:V$ lorsqu'il le faut.
+
     \item PMOS : Lorsque la grille est à $0$, l'interrupteur est allumé (noté avec un symbol mos et un petit rond à la grille)
+    
+    On l'utilise pour le réseau pull-up, sa source est donc connectée à $VDD$, et son drain à la sortie. Il permet d'amener la tension de sortie à $VDD$ lorsqu'il le faut.
 \end{itemize}
 
 \subsection{Délai}
@@ -848,7 +859,7 @@ Temps de montée ($10\%$ à $90\%$) : $t_r = t_f = t_{LH} = t_{HL} \approx 2.2\t
 \begin{center} \includegraphics[scale=0.3]{images/delai-digi.png} \end{center}
 
 En utilisant les équations précédentes, on trouve 
-$$\tau = R \cdot C = \frac{2L \cdot VDD}{KP_{N} \cdot W \cdot (VDD-V_{T})^2} \cdot C'_{OX} \cdot W \cdot L = \frac{2C'_{OX} \cdot VDD \cdot L^2}{KP_{N} \cdot (VDD-V_{T})^2}$$
+$$\tau = R \cdot C = \frac{2L \cdot VDD}{KP_{N} \cdot W \cdot (VDD-V_t)^2} \cdot C'_{OX} \cdot W \cdot L = \frac{2C'_{OX} \cdot VDD \cdot L^2}{KP_{N} \cdot (VDD-V_t)^2}$$
 
 (En pass gate, on a des nmos et des pmos, donc deux constantes de temps $\tau_N$ et $\tau_P$)
 
@@ -860,6 +871,16 @@ Vue digitale :
 \end{itemize}
 
 \begin{center} \includegraphics[scale=0.2]{images/delai-digital.png} \end{center}
+
+\subsection{Dimensionnement}
+
+Le but du dimensionnement est d'avoir le même temps de pull-up et pull-down.
+
+On dimensionne par rapport à l'inverseur de référence (qui a un PMOS et un NMOS) pour lequel
+$$\left(\frac{W}{L}\right)_{P,inv} = 20 \qquad \text{et} \qquad \left(\frac{W}{L}\right)_{N,inv} = 10$$
+
+Pour chaque transistor, on regarde le pire cas en les considérant comme des résistances $R$ équivalente (càd les transistors en série passant, et les transistors en parallèle bloquant). Si on obtient une résistance $2R$, on veut la diviser par deux, il faut donc multiplier $\frac{W}{L}$ par $2$ car $R$ et $\frac{W}{L}$ sont inversément proportionnels.
+
 
 \section{Logique combinational et sequential}
 
