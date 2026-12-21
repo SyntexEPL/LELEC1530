@@ -44,9 +44,9 @@ $I_c$ : Amplitude du signal ac
 
 \begin{itemize}
     \item Gain en tension :
-    $$A_v = \frac{v_O}{v_I} \quad \left[\unit{\volt\per\volt}\right]$$
+    $$A_v = \frac{v_o}{v_i} \quad \left[\unit{\volt\per\volt}\right]$$
     \item Gain en courant :
-    $$A_i = \frac{i_O}{i_I} \quad \left[\unit{\ampere\per\ampere}\right]$$
+    $$A_i = \frac{i_o}{i_i} \quad \left[\unit{\ampere\per\ampere}\right]$$
     \item Gain en puissance :
     $$A_p = A_v\cdot A_i \quad \left[\unit{\watt\per\watt}\right]$$
     \item Rendement :
@@ -342,7 +342,7 @@ Si on prend une résistance faible/grande, on augmente/diminue la plage dynamiqu
 
 $$v_{GS} = V_{GS} + v_{gs}$$
 \begin{flalign*}
-    \Rightarrow i_D &= \frac{1}{2} k_n (V_{GS} + v_{gs} - V_t)^2\\
+    \Rightarrow i'_D &= \frac{1}{2} k_n (V_{GS} + v_{gs} - V_t)^2\\
     &= \underbrace{\frac{1}{2}k_n (V_{GS} - V_t)^2}_{I_D \quad \text{(DC)}} + \underbrace{k_n (V_{GS} - V_t) v_{gs}}_{i_d \quad \text{(ac)}} + \underbrace{\frac{1}{2} k_n v_{gs}^2}_\text{distortion non-linéaire}
 \end{flalign*}
 On va faire en sorte que la partie non-linéaire soit très petite
@@ -356,7 +356,7 @@ $$g_m \equiv \frac{i_d}{v_{gs}} = k_n (V_{GS} - V_t) = k_n V_{OV}$$
 
 $g_m$ : Transconductance petit-signal
 
-$$\boxed{g_m \equiv \left.\frac{\partial i_D}{\partial v_{GS}}\right|_{v_{GS} = V_{GS}} = \frac{2I_{D}}{V_{OV}}}$$
+$$\boxed{g_m \equiv \left.\frac{\partial i_D}{\partial v_{GS}}\right|_{v_{GS} = V_{GS}} = \frac{2I_D'}{V_{OV}} \approx \frac{2I_D}{V_{OV}}}$$
 
 
 \medskip
@@ -522,7 +522,7 @@ $$I_C = I_S \cdot e^{V_{BE}/\phi_T}$$
 $$V_{CE} = V_{CC} - R_C\cdot I_C > 0,7 \: \unit{\volt} \qquad \text{(actif)}$$
 
 On peut obtenir
-$$I_C = \underbrace{I_C}_\text{DC} + \underbrace{\frac{I_C}{\phi_T}\cdot v_{be}}_\text{ac}$$
+$$i_C = \underbrace{I_C}_\text{DC} + \underbrace{\frac{I_C}{\phi_T}\cdot v_{be}}_\text{ac}$$
 
 $$\boxed{g_m \equiv \frac{\partial i_C}{\partial v_{BE}}\Bigg|_{i_C\equiv I_C} = \frac{I_C}{\phi_T}}$$
 
@@ -872,6 +872,10 @@ Vue digitale :
 
 \begin{center} \includegraphics[scale=0.2]{images/delai-digital.png} \end{center}
 
+Modèle du transitor MOS pour le calcul du délai :
+
+\begin{center}\includegraphics[scale=0.35]{images/digi-delai.png}\end{center}
+
 \subsection{Dimensionnement}
 
 Le but du dimensionnement est d'avoir le même temps de pull-up et pull-down.
@@ -1015,7 +1019,7 @@ $$A_{vo} = -(g_mr_o)^2 = - A_0^2$$
 
 \begin{center} \includegraphics[scale=0.2]{images/cascode-real.png} \end{center}
 
-On a une résistance de charge $R_L = r_{o3}$, en supposant $R_L << R_o$, le gain devien
+On a une résistance de charge $R_L = r_{o3}$, en supposant $R_L << R_o$, le gain devient
 $$A_v = -g_{m1}(R_o//R_L) = -g_{m1}(g_{m2}r_{o2}r_{o1}//r_{o3}) \approx -g_{m1}r_{o3}$$
 
 On est au gain de l'amplificateur source commune, on a donc perdu cet avantage, mais il y a d'autres avantages comme la bande passante.
